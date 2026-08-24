@@ -1,0 +1,120 @@
+{
+  "name": "supergravity-browser",
+  "displayName": "SuperGravity Native Browser & Web App Launcher",
+  "description": "Native Web Browser and Web App Launcher embedded directly inside SuperGravity with multi-tab split screen and markdown editor synergy.",
+  "version": "0.1.0",
+  "publisher": "supergravity",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Web Technologies"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "supergravity-sidebar",
+          "title": "SuperGravity Launcher",
+          "icon": "media/icons/activity-bar.svg"
+        }
+      ]
+    },
+    "views": {
+      "supergravity-sidebar": [
+        {
+          "id": "supergravity.launcher",
+          "name": "Web Apps & Shortcuts"
+        }
+      ]
+    },
+    "customEditors": [
+      {
+        "viewType": "supergravity.browser",
+        "displayName": "SuperGravity Web Browser",
+        "selector": [
+          { "filenamePattern": "*.webapp" },
+          { "filenamePattern": "*.url" },
+          { "filenamePattern": "*.web" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "supergravity.openUrl",
+        "title": "SuperGravity: Open Browser / URL",
+        "category": "SuperGravity",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "supergravity.splitBrowserRight",
+        "title": "SuperGravity: Open Browser to the Side (Split Right)",
+        "category": "SuperGravity",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "supergravity.splitBrowserDown",
+        "title": "SuperGravity: Open Browser Below (Split Down)",
+        "category": "SuperGravity",
+        "icon": "$(split-vertical)"
+      },
+      {
+        "command": "supergravity.newWebApp",
+        "title": "SuperGravity: Create New .webapp File",
+        "category": "SuperGravity",
+        "icon": "$(add)"
+      },
+      {
+        "command": "supergravity.refreshLauncher",
+        "title": "SuperGravity: Refresh Web Apps List",
+        "category": "SuperGravity",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "supergravity.addPresetApp",
+        "title": "SuperGravity: Add Preset Web App",
+        "category": "SuperGravity",
+        "icon": "$(plus)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "supergravity.openUrl",
+          "when": "view == supergravity.launcher",
+          "group": "navigation@1"
+        },
+        {
+          "command": "supergravity.newWebApp",
+          "when": "view == supergravity.launcher",
+          "group": "navigation@2"
+        },
+        {
+          "command": "supergravity.refreshLauncher",
+          "when": "view == supergravity.launcher",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "supergravity.splitBrowserRight",
+          "when": "viewItem == webAppItem",
+          "group": "inline@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "supergravity.splitBrowserRight",
+          "when": "resourceExtname == .md || resourceExtname == .webapp",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}

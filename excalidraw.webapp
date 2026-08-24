@@ -1,0 +1,9 @@
+{
+  "name": "Excalidraw Whiteboard",
+  "url": "https://excalidraw.com",
+  "icon": "edit",
+  "category": "Tools & Media",
+  "viewport": "desktop",
+  "bypassHeaders": false,
+  "keepAlive": true
+}

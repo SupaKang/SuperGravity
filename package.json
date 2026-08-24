@@ -1,0 +1,156 @@
+{
+  "name": "supergravity-browser",
+  "displayName": "SuperGravity Web Browser & App Launcher",
+  "description": "Full-fledged Web Browser and Web App Launcher embedded directly inside VS Code with split-screen multi-tab synergy.",
+  "version": "0.1.0",
+  "publisher": "supergravity",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Web Technologies",
+    "Formatters"
+  ],
+  "keywords": [
+    "browser",
+    "webapp",
+    "launcher",
+    "split screen",
+    "webview",
+    "markdown"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCustomEditor:supergravity.browser",
+    "onView:supergravity.launcher"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "supergravity-sidebar",
+          "title": "SuperGravity",
+          "icon": "media/icons/activity-bar.svg"
+        }
+      ]
+    },
+    "views": {
+      "supergravity-sidebar": [
+        {
+          "id": "supergravity.launcher",
+          "name": "Web Apps & Shortcuts"
+        }
+      ]
+    },
+    "customEditors": [
+      {
+        "viewType": "supergravity.browser",
+        "displayName": "SuperGravity Web Browser",
+        "selector": [
+          {
+            "filenamePattern": "*.webapp"
+          },
+          {
+            "filenamePattern": "*.url"
+          },
+          {
+            "filenamePattern": "*.web"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "supergravity.openUrl",
+        "title": "SuperGravity: Open Browser / URL",
+        "category": "SuperGravity",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "supergravity.splitBrowserRight",
+        "title": "SuperGravity: Open Browser to the Side (Split Right)",
+        "category": "SuperGravity",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "supergravity.splitBrowserDown",
+        "title": "SuperGravity: Open Browser Below (Split Down)",
+        "category": "SuperGravity",
+        "icon": "$(split-vertical)"
+      },
+      {
+        "command": "supergravity.newWebApp",
+        "title": "SuperGravity: Create New .webapp File",
+        "category": "SuperGravity",
+        "icon": "$(add)"
+      },
+      {
+        "command": "supergravity.refreshLauncher",
+        "title": "SuperGravity: Refresh Web Apps List",
+        "category": "SuperGravity",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "supergravity.addPresetApp",
+        "title": "SuperGravity: Add Preset Web App",
+        "category": "SuperGravity",
+        "icon": "$(plus)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "supergravity.openUrl",
+          "when": "view == supergravity.launcher",
+          "group": "navigation@1"
+        },
+        {
+          "command": "supergravity.newWebApp",
+          "when": "view == supergravity.launcher",
+          "group": "navigation@2"
+        },
+        {
+          "command": "supergravity.refreshLauncher",
+          "when": "view == supergravity.launcher",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "supergravity.splitBrowserRight",
+          "when": "viewItem == webAppItem",
+          "group": "inline@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "supergravity.splitBrowserRight",
+          "when": "resourceExtname == .md || resourceExtname == .webapp",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18",
+    "build:watch": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --watch",
+    "package": "vsce package",
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/http-proxy": "^1.17.17",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "http-proxy": "^1.18.1"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "DevDocs API Reference",
+  "url": "https://devdocs.io",
+  "icon": "book",
+  "category": "Documentation",
+  "viewport": "desktop",
+  "bypassHeaders": false,
+  "keepAlive": true
+}

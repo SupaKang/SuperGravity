@@ -1,0 +1,9 @@
+{
+  "name": "Notion Workspace",
+  "url": "https://www.notion.so",
+  "icon": "notebook",
+  "category": "Productivity",
+  "viewport": "desktop",
+  "bypassHeaders": true,
+  "keepAlive": true
+}
